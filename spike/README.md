@@ -18,6 +18,8 @@ Everything else in Breakthrough depends on the answer. If the role can be held a
 - Calls screened: every call the screening service has seen, newest first, with time, number, whether the number was allowed or withheld, and direction.
 - Raw log: the last 14 entries of the event file, as written, monospaced.
 
+While the screen is open it re-reads the log once a second, so a call that arrives while you are watching appears without pressing anything.
+
 ## Build 2: what changed and why
 
 Build 1 could only say "no calls logged", which is the same screen for three completely different failures. Build 2 separates them.
@@ -30,6 +32,7 @@ Build 1 could only say "no calls logged", which is the same screen for three com
 | `WatchService`, a foreground service that logs the telephony call state (RINGING/OFFHOOK/IDLE) and the audio mode (ringing/in call) as they change | Does this phone tell apps that a call is happening at all? The audio mode needs no permission, so this path works even if the phone-state permission is refused. |
 | "Screening services the system can see" from `queryIntentServices` | Is the manifest's screening component visible and registered to the system? |
 | "Copy log to clipboard" | The whole event log can be pasted somewhere instead of photographed. |
+| The screen re-reads the log every second while it is open | A call that arrives while the app is in front of you shows up live, with no refresh. |
 
 Nothing in build 1 was removed. The wording of the existing sections is unchanged.
 

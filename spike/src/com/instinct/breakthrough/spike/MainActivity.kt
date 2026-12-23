@@ -47,9 +47,11 @@ class MainActivity : Activity() {
     private var speakPending = false
 
     private val handler = Handler(Looper.getMainLooper())
+    // Re-reads the log every second while the screen is open, so a call that arrives
+    // while the app is in front of you shows up without pressing anything.
     private val ticker = object : Runnable {
         override fun run() {
-            updateLastEvent()
+            refresh()
             handler.postDelayed(this, 1000)
         }
     }
