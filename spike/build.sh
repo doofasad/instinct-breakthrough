@@ -15,7 +15,7 @@ mkdir -p build/classes build/dex
 
 $BT/aapt2 compile --dir res -o build/res.zip
 $BT/aapt2 link -o build/base.apk -I "$AJ" --manifest AndroidManifest.xml build/res.zip \
-  --min-sdk-version 26 --target-sdk-version 34 --version-code 1 --version-name 1.0-spike
+  --min-sdk-version 26 --target-sdk-version 34 --version-code 2 --version-name 2.0-spike
 
 $KOTLINC -nowarn -jvm-target 1.8 -classpath "$AJ" -d build/classes $(find src -name '*.kt')
 
@@ -40,6 +40,6 @@ PY
 $BT/zipalign -f -p 4 build/app-unsigned.apk build/app-aligned.apk
 $BT/apksigner sign --ks keystore/spike-debug.jks --ks-pass pass:breakthrough \
   --key-pass pass:breakthrough --min-sdk-version 26 \
-  --out build/BreakthroughSpike.apk build/app-aligned.apk
+  --out build/BreakthroughSpike-v2.apk build/app-aligned.apk
 
-echo "built build/BreakthroughSpike.apk"
+echo "built build/BreakthroughSpike-v2.apk"

@@ -27,12 +27,13 @@ Kotlin, Jetpack Compose, Room, WorkManager. Offline, no account, no server, noth
 
 Not decided yet.
 
+
 ---
 
 ## Spike
 
 The first step of the plan above, built: `spike/` is a throwaway app that answers the one question everything else depends on, on a real phone.
 
-It shows the device and API level, whether the Call Screening role is offered and whether this app holds it, whether notification access is granted, and a list of every call the screening service has seen, with the number and whether that number was allowed or withheld. One button requests the role, another opens notification access.
+Build 2 is the diagnostic build. It logs the moment the screening service is created and bound, writes every event to a plain text file as it happens, keeps a foreground watch service that independently sees the phone ring, and shows the last event time ticking on screen so a stale screen cannot be mistaken for a failure.
 
-Install `spike/apk/BreakthroughSpike.apk`, grant the role, call the phone from another number, then read the verdict on screen. `spike/README.md` says what each outcome means.
+Install `spike/apk/BreakthroughSpike-v2.apk`, grant the role, call the phone from another number, then read the verdict on screen. `spike/README.md` says what each line proves and what each outcome means.
