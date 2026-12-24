@@ -37,3 +37,11 @@ The first step of the plan above, built: `spike/` is a throwaway app that answer
 Build 2 is the diagnostic build. It logs the moment the screening service is created and bound, writes every event to a plain text file as it happens, keeps a foreground watch service that independently sees the phone ring, and shows the last event time ticking on screen so a stale screen cannot be mistaken for a failure.
 
 Install `spike/apk/BreakthroughSpike-v2.apk`, grant the role, call the phone from another number, then read the verdict on screen. `spike/README.md` says what each line proves and what each outcome means.
+
+---
+
+## Notification path
+
+`docs/notification-path.md` is the technical case for building on notifications instead of call screening. It covers what a notification listener can see and do, why DND access can no longer turn DND off on a current Android, why the caller's number is the weak point, what WhatsApp, Telegram and Signal give us, the grants and the Play rules, the ways it will fail in the field, and what is honestly left to sell.
+
+It also records the timing from the spike log: the listener saw the first notification 480 ms after the call started ringing, and one call produced three notifications.
